@@ -1,0 +1,17 @@
+# Changelog
+
+所有面向 `@tidaltolabs/markdown-font-pack` 的重要变更均记录于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本号遵循语义化版本规范。
+
+## [Unreleased]
+
+---
+
+## [0.1.0] - 2026-12-11
+
+### Added
+
+- 合并拆分自 MorphDoc 的 `font-pack-registry` 与 `font-pack-builder`，建立独立、宿主无关的受校验字体包基础库；
+- 暴露主入口 `@tidaltolabs/markdown-font-pack`（协议 Schema、SemVer 兼容计算、`discoverFontPacks`、`resolveFontPackFaces`、`findInstalledFontPackFace`、`readInstalledFontPackAsset`）；
+- 暴露构建入口 `@tidaltolabs/markdown-font-pack/builder`（配方 Schema、`buildFontPack`、`verifyFontPack`、`buildFontPackArchive`、`createDeterministicFontPackArchive`、`fontPackArchiveName` 及 `markdown-font-pack` CLI）；
+- `discoverFontPacks` 与 `verifyFontPack` 支持省略 `appVersion`，便于无头服务端直接消费；
+- 抽离内部可信文件读取与 SHA-256 校验模块 `fs-trust`，统一消除重复文件系统校验逻辑。

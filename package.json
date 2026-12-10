@@ -1,0 +1,76 @@
+{
+  "name": "@tidaltolabs/markdown-font-pack",
+  "version": "0.1.0",
+  "description": "宿主无关的受校验字体包协议、安全加载注册表与离线打包工具（WOFF2 + TrueType / SHA-256）",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TidaltoLabs/markdown-font-pack.git"
+  },
+  "homepage": "https://github.com/TidaltoLabs/markdown-font-pack#readme",
+  "bugs": {
+    "url": "https://github.com/TidaltoLabs/markdown-font-pack/issues"
+  },
+  "keywords": [
+    "markdown",
+    "font-pack",
+    "woff2",
+    "truetype",
+    "docx",
+    "morphdoc",
+    "tidaltolabs"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "markdown-font-pack": "./dist/builder/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./builder": {
+      "types": "./dist/builder/index.d.ts",
+      "import": "./dist/builder/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit --pretty false",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check": "pnpm run build && pnpm run typecheck && pnpm run test:coverage"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "zod": "^4.3.6"
+  },
+  "peerDependencies": {
+    "@tidaltolabs/markdown-docx": ">=0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@tidaltolabs/markdown-docx": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@tidaltolabs/markdown-docx": "0.1.0",
+    "@types/node": "^24.10.0",
+    "@vitest/coverage-v8": "^4.1.9",
+    "katex": "^0.16.47",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.9"
+  }
+}
