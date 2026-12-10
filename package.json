@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/TidaltoLabs/markdown-font-pack.git"
+    "url": "git+https://github.com/TidaltoLabs/markdown-font-pack.git"
   },
   "homepage": "https://github.com/TidaltoLabs/markdown-font-pack#readme",
   "bugs": {
@@ -28,7 +28,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "markdown-font-pack": "./dist/builder/cli.js"
+    "markdown-font-pack": "dist/builder/cli.js"
   },
   "exports": {
     ".": {
@@ -47,7 +47,7 @@
     "NOTICE"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/builder/cli.js', 0o755)\"",
     "typecheck": "tsc -p tsconfig.json --noEmit --pretty false",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
