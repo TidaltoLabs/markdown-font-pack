@@ -1,6 +1,6 @@
 {
   "name": "@tidaltolabs/markdown-font-pack",
-  "version": "0.1.0",
+  "version": "0.6.0",
   "description": "宿主无关的受校验字体包协议、安全加载注册表与离线打包工具（WOFF2 + TrueType / SHA-256）",
   "license": "Apache-2.0",
   "type": "module",
