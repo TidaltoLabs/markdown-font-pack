@@ -1,6 +1,6 @@
 {
   "name": "@tidaltolabs/markdown-font-pack",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "宿主无关的受校验字体包协议、安全加载注册表与离线打包工具（WOFF2 + TrueType / SHA-256）",
   "license": "Apache-2.0",
   "type": "module",
@@ -22,7 +22,6 @@
     "woff2",
     "truetype",
     "docx",
-    "morphdoc",
     "tidaltolabs"
   ],
   "main": "./dist/index.js",
@@ -34,6 +33,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./inspector": {
+      "types": "./dist/inspector.d.ts",
+      "import": "./dist/inspector.js"
     },
     "./builder": {
       "types": "./dist/builder/index.d.ts",
@@ -55,18 +58,10 @@
   },
   "dependencies": {
     "fflate": "0.8.3",
+    "fontverter": "2.0.0",
     "zod": "^4.3.6"
   },
-  "peerDependencies": {
-    "@tidaltolabs/markdown-docx": ">=0.1.0"
-  },
-  "peerDependenciesMeta": {
-    "@tidaltolabs/markdown-docx": {
-      "optional": true
-    }
-  },
   "devDependencies": {
-    "@tidaltolabs/markdown-docx": "0.1.0",
     "@types/node": "^24.10.0",
     "@vitest/coverage-v8": "^4.1.9",
     "katex": "^0.16.47",

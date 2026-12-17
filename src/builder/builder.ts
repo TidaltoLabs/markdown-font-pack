@@ -34,6 +34,7 @@ import {
   type FontPackManifest,
   type InstalledFontPack
 } from "../index.js";
+import { inspectFontSources } from "../inspector.js";
 import { fontPackRecipeSchema, type FontPackRecipe } from "./recipe.js";
 
 const MAXIMUM_RECIPE_BYTES = 256 * 1024;
@@ -61,7 +62,7 @@ export interface InspectedFontResult {
   };
 }
 
-/** 可注入的字形 SFNT 元数据校验器（未提供时动态解析可选 peer `@tidaltolabs/markdown-docx/engine`） */
+/** 可注入的字形 SFNT 元数据校验器（默认使用内置 `@tidaltolabs/markdown-font-pack/inspector`） */
 export type FontMetadataInspector = (
   sources: FontInspectionSource[]
 ) => Promise<InspectedFontResult[]>;
@@ -118,18 +119,7 @@ async function resolveInspector(
   if (customInspector) {
     return customInspector;
   }
-  try {
-    const engine = await import("@tidaltolabs/markdown-docx/engine");
-    if (typeof engine.prepareDocxFonts !== "function") {
-      throw new Error("未导出 prepareDocxFonts");
-    }
-    return engine.prepareDocxFonts as FontMetadataInspector;
-  } catch (error) {
-    const detail = error instanceof Error ? error.message : String(error);
-    throw new Error(
-      `构建或验证字体包需要 @tidaltolabs/markdown-docx/engine（或通过 inspectFonts 注入自定义校验器）：${detail}`
-    );
-  }
+  return inspectFontSources;
 }
 
 async function readRecipe(recipePath: string) {
