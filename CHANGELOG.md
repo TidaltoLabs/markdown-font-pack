@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-17
+
+- 随 `markdown-kit` 全生态锁步统一升版至 `0.7.1`。
+
 ## [0.7.0] - 2026-12-17
 
 - 新增 `./inspector`（`inspectFontSources`、`readSfntFontMetadata`、`resolveFontEmbeddingPermission`、`normalizeSfntWeightClass`）并移除对 L2 `@tidaltolabs/markdown-docx` 的反向 `peerDependencies` 依赖，消除 L0→L2 拓扑反转。
