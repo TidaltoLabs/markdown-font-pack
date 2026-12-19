@@ -2,6 +2,10 @@
 
 所有面向 `@tidaltolabs/markdown-font-pack` 的重要变更均记录于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本号遵循语义化版本规范。
 
+## [0.8.1] - 2026-12-19
+
+- 全 14 仓锁步对齐 `v0.8.1`（无功能行为变更）。
+
 ## [0.8.0] - 2026-12-19
 
 ### 变更
