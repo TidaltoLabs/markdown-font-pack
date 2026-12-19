@@ -1,6 +1,6 @@
 # markdown-font-pack 完整 API 与参数参考
 
-本文档列出 `@tidaltolabs/markdown-font-pack@0.1.0` 运行时主入口及 `/builder` 子路径的全部 Schema、常量阈值、函数与类型定义。
+本文档列出 `@tidaltolabs/markdown-font-pack@0.8.1` 运行时主入口、`./inspector`（SFNT 元数据检查器）及 `./builder` 子路径的全部 Schema、常量阈值、函数与类型定义。
 
 ---
 

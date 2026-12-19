@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-宿主无关的受校验离线字体包协议、安全加载注册表与打包构建工具（当前版本 `0.1.0`），为浏览器渲染（WOFF2 `@font-face`）与 Word DOCX 嵌入（静态 TrueType）提供单一字体包契约与 SHA-256 完整性防线。
+宿主无关的受校验离线字体包协议、安全加载注册表、SFNT `./inspector` 检查器与打包构建工具（当前锁步版本 `0.8.1`），为浏览器渲染（WOFF2 `@font-face`）与 Word DOCX 嵌入（静态 TrueType）提供单一字体包契约与 SHA-256 完整性防线。
 
 ## 核心特性
 
@@ -35,7 +35,7 @@ import {
 // 1. 从多根目录按优先级发现字体包（appVersion 可选）
 const registry = await discoverFontPacks({
   roots: ["/opt/font-packs"],
-  appVersion: "0.8.0"
+  appVersion: "0.8.1"
 });
 
 // 2. 解析所需字族与字重/字型
